@@ -1,1 +1,412 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DARKSUN</title><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;900&family=Oswald:wght@500;700&display=swap" rel="stylesheet"><style>*{box-sizing:border-box;margin:0;padding:0}body{background:radial-gradient(900px 420px at 88% -5%,rgba(255,31,31,.2),transparent 60%),radial-gradient(700px 500px at 0 100%,rgba(255,31,31,.12),transparent 60%),#060609;color:#cfd2da;font:16px/1.8 Cairo,system-ui,sans-serif;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}.box{max-width:560px;width:100%;text-align:center}.hz{height:12px;margin:18px 0;border-radius:3px;background:repeating-linear-gradient(-45deg,#f2a900 0 16px,#14110a 16px 32px)}h1{font:700 clamp(44px,12vw,84px)/1.05 Oswald,sans-serif;letter-spacing:3px;color:#ff1f1f;text-shadow:0 2px 0 #5a0505,0 0 24px rgba(255,31,31,.65)}.s{font:700 24px Oswald,sans-serif;letter-spacing:6px;color:#e9ebf0}.card{background:linear-gradient(180deg,#1a1a22,#121218);border:1px solid #2b2b35;border-inline-start:5px solid #ff1f1f;border-radius:14px;padding:18px 20px;margin-top:20px;box-shadow:0 8px 22px rgba(0,0,0,.5)}.card p{color:#9b9eaa}a{display:inline-block;margin-top:12px;color:#fff;text-decoration:none;border-bottom:1px solid #ff1f1f;font-weight:600}</style></head><body><div class="box"><h1>DARKSUN</h1><div class="s">DONT PRESS!</div><div class="hz"></div><div class="card"><p>Mobile game by DARKSUN</p><a href="/DontPressPrivacy/">Privacy Policy</a></div></div></body></html>
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DONT PRESS — لعبة من DARKSUN</title>
+<meta name="description" content="DONT PRESS: لعبة منصات مخادعة من DARKSUN. 1000 مرحلة، 40 شخصية، 19 إنجاز. مجانية، وقريبًا على Google Play. A troll platformer by DARKSUN.">
+<meta property="og:title" content="DONT PRESS — DARKSUN">
+<meta property="og:description" content="لعبة منصات مخادعة: 1000 مرحلة وكل مرحلة فيها فخ مستنيك. A troll platformer with 1000 trap levels.">
+<meta property="og:image" content="assets/shot-menu.png">
+<link rel="icon" href="assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#060609;
+    --panel:#121218;
+    --panel-2:#1a1a22;
+    --line:#2b2b35;
+    --text:#cfd2da;
+    --muted:#9b9eaa;
+    --red:#ff1f1f;
+    --red-dark:#5a0505;
+    --gold:#ffcb42;
+    --radius:16px;
+    --max:1080px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:
+      radial-gradient(900px 420px at 88% -5%, rgba(255,31,31,.20), transparent 60%),
+      radial-gradient(700px 500px at 0 100%, rgba(255,31,31,.12), transparent 60%),
+      var(--bg);
+    color:var(--text);
+    font:16px/1.75 'Cairo', system-ui, -apple-system, sans-serif;
+    min-height:100vh;
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+  img{max-width:100%;display:block}
+  a{color:#fff;text-decoration:none}
+  .wrap{width:100%;max-width:var(--max);margin-inline:auto;padding-inline:20px}
+
+  /* language switching */
+  html[lang="ar"] .en{display:none !important}
+  html[lang="en"] .ar{display:none !important}
+
+  h1,h2,h3{line-height:1.2}
+  h1 .en,h2 .en,h3 .en{font-family:'Oswald',sans-serif;letter-spacing:.04em}
+  h1 .ar,h2 .ar,h3 .ar{font-family:'Cairo',sans-serif;font-weight:900}
+
+  /* header */
+  header{
+    position:sticky;top:0;z-index:50;
+    backdrop-filter:blur(10px);
+    background:rgba(6,6,9,.82);
+    border-bottom:1px solid var(--line);
+  }
+  .bar{display:flex;align-items:center;justify-content:space-between;gap:14px;height:64px}
+  .brand{display:flex;align-items:center;gap:10px;min-width:0}
+  .brand img{height:26px;width:auto}
+  .brand span{font-family:'Oswald',sans-serif;font-size:13px;letter-spacing:2px;color:var(--muted);white-space:nowrap}
+  .lang{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--panel)}
+  .lang button{
+    font:600 13px 'Cairo',sans-serif;color:var(--muted);background:none;border:0;
+    padding:7px 14px;cursor:pointer;letter-spacing:.5px;
+  }
+  .lang button[aria-pressed="true"]{background:var(--red);color:#fff}
+
+  /* hero */
+  .hero{padding:56px 0 40px;text-align:center;position:relative}
+  .hero .logo{height:clamp(52px,12vw,92px);width:auto;margin:0 auto 26px;filter:drop-shadow(0 6px 18px rgba(255,31,31,.25))}
+  .hero h1{
+    font-size:clamp(46px,13vw,104px);
+    color:var(--red);
+    text-shadow:0 2px 0 var(--red-dark), 0 0 28px rgba(255,31,31,.6);
+  }
+  .hero .ar-name{font-family:'Cairo',sans-serif;font-weight:900;font-size:clamp(20px,5.4vw,32px);color:#e9ebf0;margin-top:10px}
+  .hero .lead{max-width:620px;margin:18px auto 0;color:var(--muted);font-size:clamp(15px,4vw,18px)}
+  .cta{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;align-items:center;margin-top:28px}
+  .soon{display:inline-flex;align-items:center;gap:9px;padding:12px 20px;border-radius:12px;border:1px solid rgba(255,31,31,.45);background:rgba(255,31,31,.07);color:#ff8a8a;font-weight:700;font-size:14px;letter-spacing:.2px;cursor:default;user-select:none}
+  .soon svg{width:17px;height:17px;opacity:.85}
+  .btn{
+    display:inline-flex;align-items:center;gap:9px;
+    padding:14px 22px;border-radius:999px;font-weight:700;font-size:15px;
+    border:1px solid transparent;transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .btn:active{transform:scale(.98)}
+  .btn-primary{background:linear-gradient(180deg,#ff3b3b,#c30f0f);color:#fff;box-shadow:0 8px 24px rgba(255,31,31,.35)}
+  .btn-ghost{background:var(--panel-2);border-color:var(--line);color:#e9ebf0}
+  .btn svg{width:18px;height:18px;flex:0 0 auto}
+
+  /* hazard stripe */
+  .hazard{height:12px;margin:34px 0;border-radius:3px;background:repeating-linear-gradient(-45deg,#f2a900 0 16px,#14110a 16px 32px)}
+
+  /* stats */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:34px}
+  .stat{background:linear-gradient(180deg,var(--panel-2),var(--panel));border:1px solid var(--line);border-radius:12px;padding:14px 8px;text-align:center}
+  .stat b{display:block;font-family:'Oswald',sans-serif;font-size:clamp(20px,5vw,28px);color:var(--gold);line-height:1.1}
+  .stat span{font-size:12px;color:var(--muted)}
+
+  /* sections */
+  section{padding:8px 0 40px}
+  .eyebrow{font:700 12px 'Oswald',sans-serif;letter-spacing:3px;color:var(--red);text-transform:uppercase;margin-bottom:8px}
+  .eyebrow .ar{font-family:'Cairo',sans-serif;font-weight:800;letter-spacing:0;font-size:13px}
+  h2{font-size:clamp(24px,6vw,38px);color:#fff}
+  .sub{color:var(--muted);margin-top:10px;max-width:640px}
+
+  /* steps */
+  .steps{display:grid;gap:14px;margin-top:26px}
+  .step{
+    display:flex;gap:16px;align-items:flex-start;
+    background:linear-gradient(180deg,var(--panel-2),var(--panel));
+    border:1px solid var(--line);border-inline-start:4px solid var(--red);
+    border-radius:var(--radius);padding:18px 20px;
+  }
+  .step .n{
+    flex:0 0 auto;width:34px;height:34px;border-radius:10px;
+    display:grid;place-items:center;font:700 16px 'Oswald',sans-serif;
+    background:rgba(255,31,31,.12);color:var(--red);border:1px solid rgba(255,31,31,.35);
+  }
+  .step h3{font-size:17px;color:#fff;margin-bottom:4px}
+  .step p{color:var(--muted);font-size:14.5px}
+
+  /* features */
+  .features{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:26px}
+  .feature{
+    background:linear-gradient(180deg,var(--panel-2),var(--panel));
+    border:1px solid var(--line);border-radius:var(--radius);padding:20px;
+  }
+  .feature .ico{
+    width:38px;height:38px;border-radius:11px;display:grid;place-items:center;margin-bottom:12px;
+    background:rgba(255,203,66,.10);border:1px solid rgba(255,203,66,.28);
+  }
+  .feature .ico svg{width:19px;height:19px;stroke:var(--gold);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .feature h3{font-size:16.5px;color:#fff;margin-bottom:5px}
+  .feature p{color:var(--muted);font-size:14.5px}
+
+  /* screenshots */
+  .shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-top:26px}
+  figure{margin:0}
+  figure .frame{
+    border-radius:18px;overflow:hidden;border:1px solid var(--line);
+    background:#0b0b12;box-shadow:0 12px 30px rgba(0,0,0,.45);
+  }
+  figure img{width:100%;height:auto;aspect-ratio:9/19.5;object-fit:cover;object-position:top center}
+  figcaption{font-size:12.5px;color:var(--muted);text-align:center;margin-top:8px}
+
+  /* download + contact */
+  .panel{
+    background:linear-gradient(180deg,var(--panel-2),var(--panel));
+    border:1px solid var(--line);border-radius:var(--radius);padding:26px;
+    box-shadow:0 10px 30px rgba(0,0,0,.4);
+  }
+  .panel h2{font-size:clamp(22px,5.5vw,30px)}
+  .panel .row{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+
+  /* footer */
+  footer{border-top:1px solid var(--line);padding:26px 0 40px;margin-top:20px}
+  .foot{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;color:var(--muted);font-size:13px}
+  .foot a{color:var(--text);border-bottom:1px solid var(--red)}
+
+  @media (min-width:900px){
+    .features{grid-template-columns:repeat(3,1fr)}
+    .shots{grid-template-columns:repeat(3,1fr)}
+  }
+  @media (max-width:640px){
+    .stats{grid-template-columns:repeat(2,1fr)}
+    .two{grid-template-columns:1fr}
+    .hero{padding-top:36px}
+    .step{padding:16px}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none !important;scroll-behavior:auto}}
+</style>
+</head>
+<body data-lang="ar">
+
+<header>
+  <div class="wrap bar">
+    <div class="brand">
+      <img src="assets/logo.png" alt="DARKSUN">
+      <span>DONT&nbsp;PRESS</span>
+    </div>
+    <div class="lang" role="group" aria-label="Language / اللغة">
+      <button type="button" data-lang-btn="ar" aria-pressed="true">العربية</button>
+      <button type="button" data-lang-btn="en" aria-pressed="false">EN</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+
+    <section class="hero">
+      <img class="logo" src="assets/logo.png" alt="DARKSUN">
+      <h1>DONT PRESS</h1>
+      <p class="ar-name ar">إوعى تضغط!</p>
+      <p class="lead">
+        <span class="ar">لعبة منصات سريعة ومخادعة من DARKSUN. ألف مرحلة، وكل مرحلة فيها فخ مستنيك. تمشي، تقفز، تفتكر إنك فهمت اللعبة — وبعدين الأرض تغدر بيك.</span>
+        <span class="en">A fast, sneaky platformer by DARKSUN. One thousand levels, and every one of them is waiting to trick you. You run, you jump, you think you have the game figured out, and then the ground turns on you.</span>
+      </p>
+      <div class="cta">
+        <div class="soon">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.6 2.3 13.4 12 3.6 21.7c-.4-.2-.6-.6-.6-1.1V3.4c0-.5.2-.9.6-1.1Zm11.2 8.3 2.4-2.3 3.1 1.7c.6.3.6 1.3 0 1.6l-3.1 1.7-2.4-2.3v-.4Zm-.8.7L5 21.5l9-9.2 0 .0Zm0-1.1L5 2.5l9 9.1v.6Z"/></svg>
+          <span class="ar">قريبًا على Google Play</span>
+          <span class="en">Coming soon on Google Play</span>
+        </div>
+        <a class="btn btn-ghost" href="#how">
+          <span class="ar">إزاي تلعب</span>
+          <span class="en">How to play</span>
+        </a>
+      </div>
+
+      <div class="stats">
+        <div class="stat"><b>1000</b><span class="ar">مرحلة</span><span class="en">levels</span></div>
+        <div class="stat"><b>19</b><span class="ar">إنجاز</span><span class="en">achievements</span></div>
+        <div class="stat"><b>40</b><span class="ar">شخصية</span><span class="en">characters</span></div>
+        <div class="stat"><b>3</b><span class="ar">نجوم لكل مرحلة</span><span class="en">stars per level</span></div>
+      </div>
+    </section>
+
+    <div class="hazard" aria-hidden="true"></div>
+
+    <section id="how">
+      <p class="eyebrow"><span class="ar">إزاي تلعب</span><span class="en">How to play</span></p>
+      <h2><span class="ar">بسيطة في الأول. قاسية بعد كده.</span><span class="en">Simple at first. Cruel after that.</span></h2>
+      <p class="sub"><span class="ar">التحكم كله سهمين وزرار قفز. الصعوبة مش في إيدك، الصعوبة في اللي مستنيك.</span><span class="en">Two arrows and a jump button. The difficulty is not in your hands, it is in what is waiting for you.</span></p>
+
+      <div class="steps">
+        <div class="step">
+          <div class="n">1</div>
+          <div>
+            <h3><span class="ar">امشي واقفز</span><span class="en">Run and jump</span></h3>
+            <p><span class="ar">وصّل شخصيتك لآخر المرحلة من غير ما تلمس حاجة تقتلك.</span><span class="en">Get your character to the end of the level without touching anything that kills you.</span></p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="n">2</div>
+          <div>
+            <h3><span class="ar">ماتثقش في حاجة</span><span class="en">Trust nothing</span></h3>
+            <p><span class="ar">الأرض بتقع لما تعدي نصها، المكعبات بتنزل من السما من غير تحذير، والأبواب مش دايمًا أبواب.</span><span class="en">The floor drops once you pass the middle, cubes fall from the sky with no warning, and doors are not always doors.</span></p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="n">3</div>
+          <div>
+            <h3><span class="ar">ماتقفش كتير</span><span class="en">Do not stand still</span></h3>
+            <p><span class="ar">لو استنيت أو مشيت ببطء عشان تستكشف، درون بيظهر ويطاردك لحد الباب.</span><span class="en">Stand still or creep to scout the traps and a drone shows up and chases you to the door.</span></p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="n">4</div>
+          <div>
+            <h3><span class="ar">اجمع النجوم</span><span class="en">Collect the stars</span></h3>
+            <p><span class="ar">كل مرحلة بتدي 3 نجوم على حسب عدد مرات موتك. والعملات اللي بتجمعها بتفتح شخصيات.</span><span class="en">Every level gives up to three stars depending on how many times you die. Coins you collect unlock characters.</span></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="features">
+      <p class="eyebrow"><span class="ar">اللعبة</span><span class="en">The game</span></p>
+      <h2><span class="ar">إيه اللي جواها</span><span class="en">What is inside</span></h2>
+
+      <div class="features">
+        <div class="feature">
+          <div class="ico"><svg viewBox="0 0 24 24"><path d="M4 6h16v12H4z"/><path d="M8 10h8M8 14h5"/></svg></div>
+          <h3><span class="ar">1000 مرحلة</span><span class="en">1000 levels</span></h3>
+          <p><span class="ar">عوالم مختلفة، كل عالم بشكله ومزاجه، ومفيش مرحلة متكررة.</span><span class="en">Different worlds, each with its own look and mood. No two levels play the same.</span></p>
+        </div>
+        <div class="feature">
+          <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3 3 21h18L12 3z"/><path d="M12 9v6"/></svg></div>
+          <h3><span class="ar">19 إنجاز</span><span class="en">19 achievements</span></h3>
+          <p><span class="ar">من أول مرحلة لآخر مرحلة، فيه إنجازات بتتفتح لوحدها وبتديك عملات إضافية.</span><span class="en">From the first level to the last, achievements unlock as you go and pay out extra coins.</span></p>
+        </div>
+        <div class="feature">
+          <div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg></div>
+          <h3><span class="ar">40 شخصية</span><span class="en">40 characters</span></h3>
+          <p><span class="ar">كل شخصية بشكلها وحركتها وقفزتها، وبعضها بيتفتح بالعملات أو باللعب.</span><span class="en">Each one has its own look, animation and jump. Some unlock with coins, some by playing.</span></p>
+        </div>
+        <div class="feature">
+          <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3 6.4 20.2l1.1-6.2L3 9.6l6.2-.9L12 3z"/></svg></div>
+          <h3><span class="ar">نجوم وإنجازات</span><span class="en">Stars and awards</span></h3>
+          <p><span class="ar">3 نجوم لكل مرحلة، إنجازات، وتحدي يومي بيتغير كل يوم.</span><span class="en">Three stars per level, achievements, and a daily challenge that changes every day.</span></p>
+        </div>
+        <div class="feature">
+          <div class="ico"><svg viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/><circle cx="12" cy="12" r="9"/></svg></div>
+          <h3><span class="ar">عربي وإنجليزي</span><span class="en">Arabic and English</span></h3>
+          <p><span class="ar">اللعبة عربي الأول، وفيها زرار تحويل للإنجليزي في الإعدادات.</span><span class="en">Arabic first, with an English switch in the settings.</span></p>
+        </div>
+        <div class="feature">
+          <div class="ico"><svg viewBox="0 0 24 24"><path d="M5 12.5 10 17l9-10"/></svg></div>
+          <h3><span class="ar">مجانية</span><span class="en">Free to play</span></h3>
+          <p><span class="ar">إعلانات مكافأة اختيارية بس، من غير إعلانات إجبارية ولا بانرات. وشخصيات إضافية لو حبيت.</span><span class="en">Optional rewarded ads only, no forced ads and no banners. Extra characters if you want them.</span></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="shots">
+      <p class="eyebrow"><span class="ar">من جوه اللعبة</span><span class="en">From the game</span></p>
+      <h2><span class="ar">شكل اللعبة</span><span class="en">Screenshots</span></h2>
+      <p class="sub"><span class="ar">صور حقيقية من نسخة اللعبة.</span><span class="en">Real screenshots from the game.</span></p>
+
+      <div class="shots">
+        <figure>
+          <div class="frame"><img src="assets/shot-menu.png" alt="DONT PRESS main screen"></div>
+          <figcaption><span class="ar">الشاشة الرئيسية</span><span class="en">Main screen</span></figcaption>
+        </figure>
+        <figure>
+          <div class="frame"><img src="assets/shot-levels.png" alt="Level map"></div>
+          <figcaption><span class="ar">خريطة المراحل</span><span class="en">Level map</span></figcaption>
+        </figure>
+        <figure>
+          <div class="frame"><img src="assets/shot-trap.png" alt="A cube trap in a level"></div>
+          <figcaption><span class="ar">فخ في نص المرحلة</span><span class="en">A trap mid-level</span></figcaption>
+        </figure>
+        <figure>
+          <div class="frame"><img src="assets/shot-taunt.png" alt="In-game comment"></div>
+          <figcaption><span class="ar">تعليقات اللعبة</span><span class="en">In-game comments</span></figcaption>
+        </figure>
+        <figure>
+          <div class="frame"><img src="assets/shot-characters.png" alt="Characters screen"></div>
+          <figcaption><span class="ar">الشخصيات</span><span class="en">Characters</span></figcaption>
+        </figure>
+        <figure>
+          <div class="frame"><img src="assets/shot-shop.png" alt="Shop screen"></div>
+          <figcaption><span class="ar">المتجر</span><span class="en">Shop</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="get">
+      <div class="panel">
+        <h2><span class="ar">نزّلها والعب</span><span class="en">Download and play</span></h2>
+        <p class="sub"><span class="ar">DONT PRESS هتنزل على Google Play لأجهزة أندرويد قريبًا. الموقع ده هيتحدّث أول ما اللعبة تبقى متاحة.</span><span class="en">DONT PRESS is coming soon to Google Play for Android. This page will be updated as soon as the game is available.</span></p>
+        <div class="row">
+          <div class="soon">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.6 2.3 13.4 12 3.6 21.7c-.4-.2-.6-.6-.6-1.1V3.4c0-.5.2-.9.6-1.1Zm11.2 8.3 2.4-2.3 3.1 1.7c.6.3.6 1.3 0 1.6l-3.1 1.7-2.4-2.3v-.4Zm-.8.7L5 21.5l9-9.2 0 .0Zm0-1.1L5 2.5l9 9.1v.6Z"/></svg>
+            <span class="ar">قريبًا على Google Play</span>
+            <span class="en">Coming soon on Google Play</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="two">
+      <div class="panel" id="privacy">
+        <h2><span class="ar">الخصوصية</span><span class="en">Privacy</span></h2>
+        <p class="sub"><span class="ar">كل تفاصيل الخصوصية والبيانات في صفحة سياسة الخصوصية.</span><span class="en">Everything about privacy and data is on the policy page.</span></p>
+        <div class="row">
+          <a class="btn btn-ghost" href="https://5darksun6.github.io/DontPressPrivacy/" target="_blank" rel="noopener">
+            <span class="ar">سياسة الخصوصية</span>
+            <span class="en">Privacy Policy</span>
+          </a>
+        </div>
+      </div>
+      <div class="panel" id="contact">
+        <h2><span class="ar">تواصل مع المطوّر</span><span class="en">Contact the developer</span></h2>
+        <p class="sub"><span class="ar">أي مشكلة في اللعبة أو سؤال، اكتبلي على الإيميل.</span><span class="en">Any bug or question, send an email.</span></p>
+        <div class="row">
+          <a class="btn btn-ghost" href="mailto:5darksun6@gmail.com">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18v12H3z"/><path d="m3 7 9 6 9-6"/></svg>
+            <span>5darksun6@gmail.com</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div>
+      <span class="ar">© 2026 DARKSUN — كل الحقوق محفوظة.</span>
+      <span class="en">© 2026 DARKSUN — All rights reserved.</span>
+    </div>
+    <div>
+      <a href="https://5darksun6.github.io/DontPressPrivacy/" target="_blank" rel="noopener">
+        <span class="ar">سياسة الخصوصية</span>
+        <span class="en">Privacy Policy</span>
+      </a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var KEY = 'dp-lang';
+  function setLang(l) {
+    var lang = l === 'en' ? 'en' : 'ar';
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+    document.body.setAttribute('data-lang', lang);
+    document.querySelectorAll('[data-lang-btn]').forEach(function (b) {
+      b.setAttribute('aria-pressed', b.getAttribute('data-lang-btn') === lang ? 'true' : 'false');
+    });
+    try { localStorage.setItem(KEY, lang); } catch (e) {}
+  }
+  document.querySelectorAll('[data-lang-btn]').forEach(function (b) {
+    b.addEventListener('click', function () { setLang(b.getAttribute('data-lang-btn')); });
+  });
+  var saved = null;
+  try { saved = localStorage.getItem(KEY); } catch (e) {}
+  setLang(saved || 'ar');
+})();
+</script>
+</body>
+</html>
