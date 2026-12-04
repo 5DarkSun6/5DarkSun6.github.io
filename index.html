@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>DONT PRESS — لعبة من DARKSUN</title>
-<meta name="description" content="DONT PRESS: لعبة منصات مخادعة من DARKSUN. 1000 مرحلة، 40 شخصية، 19 إنجاز. مجانية، وقريبًا على Google Play. A troll platformer by DARKSUN.">
+<title>DONT PRESS — a game by DARKSUN</title>
+<meta name="description" content="DONT PRESS: a troll platformer by DARKSUN. 1000 levels, 40 characters, 19 achievements. Free to play, coming soon on Google Play.">
 <meta property="og:title" content="DONT PRESS — DARKSUN">
 <meta property="og:description" content="لعبة منصات مخادعة: 1000 مرحلة وكل مرحلة فيها فخ مستنيك. A troll platformer with 1000 trap levels.">
 <meta property="og:image" content="assets/shot-menu.png">
@@ -173,10 +173,14 @@
     .hero{padding-top:36px}
     .step{padding:16px}
   }
+  /* data section: 1 / 2 / 4 cards */
+  #data .features{grid-template-columns:1fr}
+  @media (min-width:640px){#data .features{grid-template-columns:repeat(2,1fr)}}
+  @media (min-width:1024px){#data .features{grid-template-columns:repeat(4,1fr)}}
   @media (prefers-reduced-motion:reduce){*{transition:none !important;scroll-behavior:auto}}
 </style>
 </head>
-<body data-lang="ar">
+<body data-lang="en">
 
 <header>
   <div class="wrap bar">
@@ -185,8 +189,8 @@
       <span>DONT&nbsp;PRESS</span>
     </div>
     <div class="lang" role="group" aria-label="Language / اللغة">
-      <button type="button" data-lang-btn="ar" aria-pressed="true">العربية</button>
-      <button type="button" data-lang-btn="en" aria-pressed="false">EN</button>
+      <button type="button" data-lang-btn="ar" aria-pressed="false">العربية</button>
+      <button type="button" data-lang-btn="en" aria-pressed="true">EN</button>
     </div>
   </div>
 </header>
@@ -299,6 +303,35 @@
       </div>
     </section>
 
+    <section id="data">
+      <p class="eyebrow"><span class="ar">بياناتك</span><span class="en">Your data</span></p>
+      <h2><span class="ar">إيه اللي اللعبة بتطلبه وليه</span><span class="en">What the game asks for, and why</span></h2>
+      <p class="sub"><span class="ar">اللعبة بتستخدم Google Play Games بس لو انت اختارت تسجّل دخول. وده بالظبط اللي بيحصل.</span><span class="en">DONT PRESS uses Google Play Games only if you choose to sign in. Here is exactly what that involves.</span></p>
+
+      <div class="features">
+        <div class="feature">
+          <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 4.5 3.2 7.5 8 9 4.8-1.5 8-4.5 8-9V6l-8-3z"/><path d="m8.5 12 2.5 2.5 4.5-4.5"/></svg></div>
+          <h3><span class="ar">تسجيل الدخول اختياري</span><span class="en">Signing in is optional</span></h3>
+          <p><span class="ar">تسجيل الدخول بـ Google Play Games اختياري. اللعبة بتشتغل كاملة من غيره.</span><span class="en">Signing in with Google Play Games is optional. The game is fully playable without it.</span></p>
+        </div>
+        <div class="feature">
+          <div class="ico"><svg viewBox="0 0 24 24"><path d="M3 6h18v12H3z"/><circle cx="8.5" cy="12" r="2.2"/><path d="M13 10h5M13 14h4"/></svg></div>
+          <h3><span class="ar">بيتقري إيه</span><span class="en">What is read</span></h3>
+          <p><span class="ar">لما تسجّل دخول، اللعبة بتقرا بروفايلك على Play Games: الاسم اللي بيظهر ورقم اللاعب. ومش بتقرا أي حاجة تانية من حساب جوجل.</span><span class="en">When you sign in, the game reads your Play Games profile: your display name and your player ID. Nothing else from your Google account.</span></p>
+        </div>
+        <div class="feature">
+          <div class="ico"><svg viewBox="0 0 24 24"><path d="M7 18a4 4 0 0 1 .6-8A5.5 5.5 0 0 1 18 10.5 3.5 3.5 0 0 1 17.5 18H7z"/><path d="M12 11v5M9.5 14 12 16.5 14.5 14"/></svg></div>
+          <h3><span class="ar">بيتستخدم في إيه</span><span class="en">What it is used for</span></h3>
+          <p><span class="ar">تلاتة بس: إن اللعبة توريك مين مسجّل دخول، وتفتح الإنجازات وتزامنها، وتحفظ تقدمك على السحابة عشان ترجعه على جهاز تاني.</span><span class="en">Three things only: showing who is signed in, unlocking and syncing achievements, and saving your progress to the cloud so it can be restored on another device.</span></p>
+        </div>
+        <div class="feature">
+          <div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m6 18 12-12"/></svg></div>
+          <h3><span class="ar">اللي مبيتقراش خالص</span><span class="en">What is never accessed</span></h3>
+          <p><span class="ar">لا إيميل، لا جهات اتصال، ولا أي بيانات تانية من حساب جوجل.</span><span class="en">No email address, no contacts, and no other Google account data.</span></p>
+        </div>
+      </div>
+    </section>
+
     <section id="shots">
       <p class="eyebrow"><span class="ar">من جوه اللعبة</span><span class="en">From the game</span></p>
       <h2><span class="ar">شكل اللعبة</span><span class="en">Screenshots</span></h2>
@@ -351,7 +384,7 @@
         <h2><span class="ar">الخصوصية</span><span class="en">Privacy</span></h2>
         <p class="sub"><span class="ar">كل تفاصيل الخصوصية والبيانات في صفحة سياسة الخصوصية.</span><span class="en">Everything about privacy and data is on the policy page.</span></p>
         <div class="row">
-          <a class="btn btn-ghost" href="https://5darksun6.github.io/DontPressPrivacy/" target="_blank" rel="noopener">
+          <a class="btn btn-ghost" href="https://dontpressgame.site/DontPressPrivacy/" target="_blank" rel="noopener">
             <span class="ar">سياسة الخصوصية</span>
             <span class="en">Privacy Policy</span>
           </a>
@@ -379,7 +412,7 @@
       <span class="en">© 2026 DARKSUN — All rights reserved.</span>
     </div>
     <div>
-      <a href="https://5darksun6.github.io/DontPressPrivacy/" target="_blank" rel="noopener">
+      <a href="https://dontpressgame.site/DontPressPrivacy/" target="_blank" rel="noopener">
         <span class="ar">سياسة الخصوصية</span>
         <span class="en">Privacy Policy</span>
       </a>
@@ -405,7 +438,7 @@
   });
   var saved = null;
   try { saved = localStorage.getItem(KEY); } catch (e) {}
-  setLang(saved || 'ar');
+  setLang(saved || 'en');
 })();
 </script>
 </body>
